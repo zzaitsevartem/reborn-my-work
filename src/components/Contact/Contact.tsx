@@ -90,7 +90,7 @@ export default function Contact() {
                             </a>
 
                             <a
-                                href="https://t.me/+79188613561"
+                                href="https://t.me/zzaitsevartem"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="glass flex items-center gap-4 p-4 rounded-2xl hover:bg-[#2AABEE]/10 hover:border-[#2AABEE]/30 transition-all duration-300 group"
@@ -107,7 +107,9 @@ export default function Contact() {
                             </a>
 
                             <a
-                                href="tel:+79283217762"
+                                href="https://max.ru/u/f9LHodD0cOK5H8S8C5gKp6sQrzCejQTibCWZox29wi8IbQZeKRDaKX7JGCo"
+                                target="_blank"
+                                rel="noreferrer"
                                 className="glass flex items-center gap-4 p-4 rounded-2xl hover:bg-[#FF8C00]/10 hover:border-[#FF8C00]/30 transition-all duration-300 group"
                             >
                                 <div className="w-12 h-12 rounded-xl bg-[#FF8C00]/15 flex items-center justify-center text-[#FF8C00] shrink-0">
@@ -115,7 +117,7 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <span className="block font-semibold group-hover:text-[#FF8C00] transition-colors">MAX</span>
-                                    <span className="text-sm text-text-muted">+7 (928) 321-77-62</span>
+                                    <span className="text-sm text-text-muted">Профиль на MAX</span>
                                 </div>
                             </a>
                         </div>
