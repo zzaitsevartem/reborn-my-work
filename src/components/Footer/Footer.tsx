@@ -101,7 +101,7 @@ export default function Footer() {
                         ИП Зайцев Сергей Владимирович ОГРНИП 323265100130932
                     </p>
                     <a
-                        href="https://zzaitsevartem.github.io/my-website/"
+                        href="https://zzaitsevartem.github.io/black/"
                         target="_blank"
                         rel="noreferrer"
                         className="flex items-center gap-2 text-xs text-text-muted hover:text-accent-cyan transition-all duration-300 group"
