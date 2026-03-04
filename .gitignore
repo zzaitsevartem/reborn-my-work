@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+build
+.env*
+db.json
+src/app/api
+src/app/fon7762admin
+.DS_Store

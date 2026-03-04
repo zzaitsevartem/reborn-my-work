@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* @theme is a Tailwind v4 feature. If you see "Unknown at-rule" warning, it's just an IDE linting issue. */
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+
+  --color-accent-cyan: #06b6d4;
+  --color-accent-lime: #84cc16;
+  --color-accent-purple: #8b5cf6;
+}
+
+:root {
+  /* Light Theme (Default) */
+  --theme-bg-primary: #f8fafc;
+  --theme-bg-secondary: #ffffff;
+  --theme-text-primary: #0f172a;
+  --theme-text-secondary: #475569;
+  --theme-text-muted: #94a3b8;
+
+  --theme-glass-bg: rgba(255, 255, 255, 0.7);
+  --theme-glass-border: rgba(0, 0, 0, 0.05);
+  --theme-glass-border-strong: rgba(0, 0, 0, 0.1);
+  --theme-glass-hover: rgba(255, 255, 255, 0.9);
+
+  --theme-input-bg: rgba(0, 0, 0, 0.03);
+  --theme-input-border: rgba(0, 0, 0, 0.1);
+
+  --theme-divider: rgba(0, 0, 0, 0.05);
+
+  --theme-overlay-strong: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] {
+  /* Dark Theme */
+  --theme-bg-primary: #0a0a0f;
+  --theme-bg-secondary: #12121a;
+  --theme-text-primary: #f0f0f5;
+  --theme-text-secondary: #9ca3af;
+  --theme-text-muted: #6b7280;
+
+  --theme-glass-bg: rgba(255, 255, 255, 0.05);
+  --theme-glass-border: rgba(255, 255, 255, 0.08);
+  --theme-glass-border-strong: rgba(255, 255, 255, 0.12);
+  --theme-glass-hover: rgba(255, 255, 255, 0.1);
+
+  --theme-input-bg: rgba(255, 255, 255, 0.05);
+  --theme-input-border: rgba(255, 255, 255, 0.1);
+
+  --theme-divider: rgba(255, 255, 255, 0.05);
+
+  --theme-overlay-strong: rgba(10, 10, 15, 0.95);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--theme-bg-primary);
+    color: var(--theme-text-primary);
+    font-family: var(--font-montserrat), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--theme-bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent-cyan);
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--theme-glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--theme-glass-border);
+  }
+
+  .glass-strong {
+    background: var(--theme-glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--theme-glass-border-strong);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-lime));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-lime));
+    color: #0a0a0f;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+
+  .btn-gradient:hover {
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.5);
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+  }
+
+  .glow-lime {
+    box-shadow: 0 0 30px rgba(132, 204, 22, 0.15);
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-20px) rotate(1deg);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 8s ease-in-out 2s infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+}
