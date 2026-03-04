@@ -1,20 +1,74 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 
 export default function Contact() {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [success, setSuccess] = useState(false);
+    const [errors, setErrors] = useState<{ name?: string, phone?: string, message?: string }>({});
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        const formElements = e.target as HTMLFormElement;
+        const name = (formElements.elements.namedItem('name') as HTMLInputElement).value.trim();
+        const phone = (formElements.elements.namedItem('phone') as HTMLInputElement).value.trim();
+        const message = (formElements.elements.namedItem('message') as HTMLTextAreaElement).value.trim();
+
+
+        const newErrors: { name?: string, phone?: string, message?: string } = {};
+        if (name.length < 2) newErrors.name = "Имя должно содержать минимум 2 символа";
+
+
+        const phoneRegex = /^(\+?7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+        if (!phoneRegex.test(phone)) newErrors.phone = "Введите корректный номер телефона РФ";
+
+        if (message.length < 5) newErrors.message = "Сообщение должно содержать минимум 5 символов";
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
+        }
+
+        setErrors({});
+        setIsSubmitting(true);
+
+        try {
+            const currentDate = new Date().toISOString();
+            const res = await fetch('/api/requests', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: currentDate, name, phone, message, date: currentDate })
+            });
+
+            if (res.ok) {
+                setSuccess(true);
+                formElements.reset();
+                setTimeout(() => setSuccess(false), 5000);
+            } else {
+                alert("Ошибка соединения с сервером. Попробуйте еще раз.");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Не удалось отправить заявку. Пожалуйста, попробуйте позже или свяжитесь с нами напрямую.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     return (
         <section id="contacts" className="py-24 relative">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-purple/[0.03] to-transparent" />
             <div className="max-w-[1200px] mx-auto px-5 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                     <div>
                         <h2 className="text-4xl md:text-5xl font-extrabold mb-5">
                             Свяжитесь с <span className="text-gradient">нами</span>
                         </h2>
                         <p className="text-text-secondary text-lg leading-relaxed mb-10 max-w-[480px]">
-                            Мы всегда на связи. Выберите удобный способ для консультации или записи на ремонт.
-                            Наши мастера ответят на все ваши вопросы.
+                            Оставьте заявку, и наш менеджер свяжется с вами в течение 5 минут для уточнения деталей.
+                            Или напишите нам в мессенджеры для мгновенного ответа.
                         </p>
 
                         <div className="flex flex-col gap-4">
@@ -67,19 +121,85 @@ export default function Contact() {
                         </div>
                     </div>
 
-                    <div className="hidden lg:block">
-                        <div className="glass-strong rounded-3xl p-8 aspect-square flex flex-col items-center justify-center text-center">
-                            <div className="w-20 h-20 rounded-full bg-accent-cyan/10 flex items-center justify-center text-accent-cyan mb-6">
-                                <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
+                    <div className="glass-strong rounded-3xl p-8 md:p-10 min-h-[560px] flex flex-col justify-center transition-all duration-500 overflow-hidden">
+                        {success ? (
+                            <div className="flex flex-col items-center justify-center text-center animate-pulse-glow py-12">
+                                <div className="w-24 h-24 rounded-full bg-accent-lime/20 flex items-center justify-center text-accent-lime text-5xl mb-8 shadow-[0_0_30px_rgba(132,204,22,0.4)]">
+                                    ✓
+                                </div>
+                                <h3 className="text-3xl font-bold mb-4">Спасибо за заявку!</h3>
+                                <p className="text-text-secondary text-lg max-w-[300px]">Мы уже получили ваше сообщение и свяжемся с вами в ближайшее время.</p>
                             </div>
-                            <h3 className="text-2xl font-bold mb-4">Режим работы</h3>
-                            <div className="space-y-2 text-text-secondary">
-                                <p className="flex justify-between gap-8"><span>Пн - Пт:</span> <span className="text-text-primary font-semibold">10:00 - 20:00</span></p>
-                                <p className="flex justify-between gap-8"><span>Сб - Вс:</span> <span className="text-text-primary font-semibold">11:00 - 18:00</span></p>
-                            </div>
-                        </div>
+                        ) : (
+                            <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
+                                <h3 className="text-xl font-bold mb-2">Заполните форму</h3>
+
+                                <div>
+                                    <div className="relative">
+                                        <input
+                                            type="text"
+                                            id="name"
+                                            name="name"
+                                            placeholder="Ваше имя"
+                                            className={`w-full px-5 py-4 rounded-xl border ${errors.name ? 'border-red-500 bg-red-500/5' : 'bg-[var(--theme-input-bg)] border-[var(--theme-input-border)]'} text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan/50 focus:bg-[var(--theme-glass-hover)] transition-all duration-300`}
+                                            onChange={() => setErrors(prev => ({ ...prev, name: undefined }))}
+                                        />
+                                    </div>
+                                    {errors.name && <p className="text-red-500 text-sm mt-1.5 ml-1">{errors.name}</p>}
+                                </div>
+
+                                <div>
+                                    <div className="relative">
+                                        <input
+                                            type="tel"
+                                            id="phone"
+                                            name="phone"
+                                            placeholder="Ваш телефон"
+                                            className={`w-full px-5 py-4 rounded-xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'bg-[var(--theme-input-bg)] border-[var(--theme-input-border)]'} text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan/50 focus:bg-[var(--theme-glass-hover)] transition-all duration-300`}
+                                            onChange={() => setErrors(prev => ({ ...prev, phone: undefined }))}
+                                        />
+                                    </div>
+                                    {errors.phone && <p className="text-red-500 text-sm mt-1.5 ml-1">{errors.phone}</p>}
+                                </div>
+
+                                <div>
+                                    <div className="relative">
+                                        <textarea
+                                            id="message"
+                                            name="message"
+                                            placeholder="Кратко опишите проблему"
+                                            rows={3}
+                                            className={`w-full px-5 py-4 rounded-xl border ${errors.message ? 'border-red-500 bg-red-500/5' : 'bg-[var(--theme-input-bg)] border-[var(--theme-input-border)]'} text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan/50 focus:bg-[var(--theme-glass-hover)] transition-all duration-300 resize-none`}
+                                            onChange={() => setErrors(prev => ({ ...prev, message: undefined }))}
+                                        />
+                                    </div>
+                                    {errors.message && <p className="text-red-500 text-sm mt-1.5 ml-1">{errors.message}</p>}
+                                </div>
+
+                                <label className="flex items-start gap-3 text-sm text-text-secondary cursor-pointer mt-1">
+                                    <input
+                                        type="checkbox"
+                                        id="consent"
+                                        required
+                                        className="mt-0.5 w-4 h-4 rounded accent-accent-cyan cursor-pointer"
+                                    />
+                                    <span>
+                                        Согласен с{" "}
+                                        <Link href="/privacy" className="text-gradient hover:opacity-80 transition-opacity">
+                                            политикой конфиденциальности
+                                        </Link>
+                                    </span>
+                                </label>
+
+                                <button
+                                    type="submit"
+                                    className="btn-gradient py-4 rounded-xl text-base font-bold disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                                    disabled={isSubmitting}
+                                >
+                                    {isSubmitting ? "Отправка..." : "Отправить заявку"}
+                                </button>
+                            </form>
+                        )}
                     </div>
                 </div>
             </div>
