@@ -10,17 +10,25 @@ export default function Header() {
     const { theme, toggleTheme } = useTheme();
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--theme-bg-secondary)] border-b border-[var(--theme-divider)] py-3 shadow-lg shadow-black/5 transition-all duration-300">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--theme-bg-secondary)] border-b border-[var(--theme-divider)] py-2 md:py-3 shadow-lg shadow-black/5 transition-all duration-300">
             <div className="max-w-[1200px] mx-auto px-5 flex items-center justify-between">
                 <Link href="/" className="relative z-10 flex items-center">
                     <Image
                         src="/general/logofon.webp"
                         alt="Логотип Фонмаркет"
-                        width={200}
-                        height={50}
-                        className="object-contain logo-dynamic"
+                        width={170}
+                        height={100}
+                        className="hidden md:block object-contain logo-dynamic"
                         priority
                         style={theme === 'dark' ? { filter: "brightness(0) invert(1)" } : { filter: "brightness(0)" }}
+                    />
+                    <Image
+                        src="/general/logofonmbl.webp"
+                        alt="Логотип Фонмаркет"
+                        width={45}
+                        height={35}
+                        className="block md:hidden object-contain"
+                        priority
                     />
                 </Link>
 
@@ -32,23 +40,23 @@ export default function Header() {
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         aria-label="Toggle menu"
                     >
-                        <span className={`block w-full h-0.5 bg-text-primary rounded transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-[10px]" : ""}`} />
-                        <span className={`block w-full h-0.5 bg-text-primary rounded transition-all duration-300 ${isMenuOpen ? "opacity-0 scale-0" : ""}`} />
-                        <span className={`block w-full h-0.5 bg-text-primary rounded transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-[10px]" : ""}`} />
+                        <span className={`block w-full h-0.5 bg-[var(--theme-text-primary)] rounded transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-[10px]" : ""}`} />
+                        <span className={`block w-full h-0.5 bg-[var(--theme-text-primary)] rounded transition-all duration-300 ${isMenuOpen ? "opacity-0 scale-0" : ""}`} />
+                        <span className={`block w-full h-0.5 bg-[var(--theme-text-primary)] rounded transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-[10px]" : ""}`} />
                     </button>
 
-                    <nav className={`md:flex items-center gap-8 ${isMenuOpen ? "fixed inset-0 bg-bg-primary/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 z-[5]" : "hidden"}`}>
+                    <nav className={`md:flex items-center gap-8 ${isMenuOpen ? "fixed inset-0 bg-[var(--theme-overlay-strong)] backdrop-blur-xl flex flex-col items-center justify-center gap-8 z-[5]" : "hidden"}`}>
                         <Link
                             href="/services"
                             onClick={() => setIsMenuOpen(false)}
-                            className="text-text-secondary hover:text-text-primary transition-colors duration-300 text-lg md:text-sm font-medium"
+                            className="text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)] transition-colors duration-300 text-lg md:text-sm font-medium"
                         >
                             Услуги
                         </Link>
                         <Link
                             href="/privacy"
                             onClick={() => setIsMenuOpen(false)}
-                            className="text-text-secondary hover:text-text-primary transition-colors duration-300 text-lg md:text-sm font-medium"
+                            className="text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)] transition-colors duration-300 text-lg md:text-sm font-medium"
                         >
                             Политика
                         </Link>
